@@ -1,0 +1,6 @@
+Flask>=3.0,<4
+PyMySQL>=1.1,<2
+cryptography>=42        # necessário ao PyMySQL para autenticação caching_sha2_password (MySQL 8) e TLS
+gunicorn>=21            # servidor WSGI para produção (Linux/macOS/Render)
+waitress>=3.0           # servidor WSGI para produção no Windows
+pytest>=8               # testes automatizados
