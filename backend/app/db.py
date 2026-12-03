@@ -20,13 +20,18 @@ class Conn:
     def _sql(self, sql):
         return sql.replace("%s", "?") if self.engine == "sqlite" else sql
 
+    def _args(self, params):
+        # MySQL/PyMySQL: sem parâmetros passa None, para não interpretar '%' literal do SQL
+        params = tuple(params)
+        return params if (params or self.engine == "sqlite") else None
+
     def _cursor(self):
         return self.raw.cursor()
 
     def query(self, sql, params=()):
         cur = self._cursor()
         try:
-            cur.execute(self._sql(sql), tuple(params))
+            cur.execute(self._sql(sql), self._args(params))
             rows = cur.fetchall()
         finally:
             cur.close()
@@ -40,7 +45,7 @@ class Conn:
         """Retorna (rowcount, lastrowid)."""
         cur = self._cursor()
         try:
-            cur.execute(self._sql(sql), tuple(params))
+            cur.execute(self._sql(sql), self._args(params))
             return cur.rowcount, cur.lastrowid
         finally:
             cur.close()
