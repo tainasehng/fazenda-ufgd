@@ -3,7 +3,7 @@
 Aplicação web (Flask + MySQL 8 + frontend SPA em JavaScript puro) para gestão de áreas, projetos, experimentos e resultados científicos, animais e manejo, culturas, atividades, insumos/estoque, máquinas, solicitações e dados meteorológicos/solo (associados a atividades e experimentos).
 
 ## Acesso à aplicação implantada
-- **URL:** _[preencher com o link do Render antes da entrega]_
+- **URL:** https://fazenda-ufgd.onrender.com
 - Login de teste: `marianas` / `senha123` (pesquisador) ou `carlosm` / `senha123` (administrador)
 - Vídeo de apresentação: _[preencher com o link]_
 
